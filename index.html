@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mint Kitty Music Box</title>
+    <style>
+        :root {
+            /* Mint Kitty Palette */
+            --bg: #f2f9f1; 
+            --acc: #d4e9d7; 
+            --acc-dk: #98c9a3; /* Kitty Green */
+            --txt: #6d8c74; 
+            --box: #ffffff; 
+            --hdr: #b7e4c7;
+            --bow: #ff4d6d; /* Classic Red Bow Color */
+            --sun: #fff9c4;
+        }
+
+        /* --- VISIBLE CUTE ANIMATIONS --- */
+        
+        /* Floating the whole box */
+        @keyframes boxFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Expressive Ear Twitches */
+        @keyframes earTwitchLeft {
+            0%, 80%, 100% { transform: rotate(-15deg) scaleY(1); }
+            85%, 95% { transform: rotate(-25deg) scaleY(0.9); }
+            90% { transform: rotate(-10deg) scaleY(1.1); }
+        }
+        @keyframes earTwitchRight {
+            0%, 80%, 100% { transform: rotate(15deg) scaleY(1); }
+            85%, 95% { transform: rotate(25deg) scaleY(0.9); }
+            90% { transform: rotate(10deg) scaleY(1.1); }
+        }
+
+        /* Bouncy Whiskers */
+        @keyframes whiskerBounce {
+            0%, 100% { transform: rotate(10deg) scaleX(1); }
+            50% { transform: rotate(13deg) scaleX(1.1); }
+        }
+        @keyframes whiskerBounceRight {
+            0%, 100% { transform: rotate(-10deg) scaleX(1); }
+            50% { transform: rotate(-13deg) scaleX(1.1); }
+        }
+
+        /* Pulsing Glow for Bow */
+        @keyframes bowGlow {
+            0%, 100% { box-shadow: 0 0 5px var(--bow); filter: brightness(1); }
+            50% { box-shadow: 0 0 15px var(--bow); filter: brightness(1.1); }
+        }
+
+        /* Sparkling Twinkle */
+        @keyframes sparkleTwinkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.4; }
+            50% { transform: scale(1.3) rotate(90deg); opacity: 1; }
+        }
+
+        body {
+            font-family: "Courier New", Courier, monospace;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 10%, var(--sun) 0%, transparent 20%),
+                radial-gradient(var(--acc) 1.5px, transparent 1.5px);
+            background-size: 100% 100%, 25px 25px;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; margin: 0; color: var(--txt);
+            overflow: hidden; touch-action: none; user-select: none;
+        }
+
+        #player-container {
+            width: 340px; background: var(--box); border-radius: 40px 40px 25px 25px;
+            box-shadow: 0px 10px 0px var(--acc);
+            display: flex; flex-direction: column; align-items: center;
+            padding-bottom: 30px; border: 3px solid var(--acc-dk); position: relative;
+            animation: boxFloat 4s infinite ease-in-out;
+        }
+
+        /* Kitty Ears */
+        #player-container::before, #player-container::after {
+            content: ''; position: absolute; top: -25px;
+            width: 60px; height: 50px; background: var(--box);
+            border: 3px solid var(--acc-dk); border-bottom: none;
+            z-index: -1; transform-origin: bottom center;
+        }
+        #player-container::before { 
+            left: 10px; border-radius: 50% 50% 0 0; 
+            animation: earTwitchLeft 5s infinite;
+        }
+        #player-container::after { 
+            right: 10px; border-radius: 50% 50% 0 0; 
+            animation: earTwitchRight 5s infinite 0.2s;
+        }
+
+        .window-top {
+            width: 100%; height: 45px; background: var(--hdr);
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 3px solid var(--acc-dk); border-radius: 35px 35px 0 0;
+            position: relative;
+        }
+
+        .bow-icon {
+            position: absolute; left: 15px; top: -15px;
+            width: 40px; height: 25px; background: var(--bow);
+            border-radius: 8px; border: 2px solid #a4133c;
+            z-index: 10;
+            animation: bowGlow 2s infinite ease-in-out;
+        }
+        .bow-icon::after {
+            content: ''; position: absolute; left: 50%; top: 50%;
+            transform: translate(-50%, -50%); width: 10px; height: 10px;
+            background: #a4133c; border-radius: 50%;
+        }
+
+        .window-title { font-size: 12px; font-weight: bold; color: #4b6150; margin-left: 65px; letter-spacing: 1px; }
+        .window-dots { margin-right: 20px; color: #4b6150; letter-spacing: 3px; cursor: pointer; padding: 5px; font-size: 18px; }
+
+        .whiskers {
+            position: absolute; width: 35px; height: 3px; background: var(--acc);
+            border-radius: 3px; pointer-events: none;
+        }
+        .w-left { 
+            left: -42px; top: 100px; 
+            box-shadow: 0 12px 0 var(--acc), 0 -12px 0 var(--acc); 
+            animation: whiskerBounce 2s infinite ease-in-out;
+        }
+        .w-right { 
+            right: -42px; top: 100px; 
+            box-shadow: 0 12px 0 var(--acc), 0 -12px 0 var(--acc); 
+            animation: whiskerBounceRight 2s infinite ease-in-out 0.1s;
+        }
+
+        #photo-frame {
+            width: 280px; height: 180px; background: #fff; margin-top: 25px;
+            border: 3px solid var(--acc); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 4px 0 var(--acc); position: relative;
+        }
+        #image-display { width: 100%; height: 100%; background-size: cover; background-position: center; }
+
+        /* More Sparkles */
+        .sparkle-wrap {
+            position: absolute; top: 5px; right: 8px; font-size: 22px;
+            animation: sparkleTwinkle 1.5s infinite;
+            pointer-events: none;
+        }
+
+        #waveform {
+            width: 280px; height: 20px; background: #f0f7f1; margin-top: 25px;
+            border-radius: 20px; border: 2px solid var(--acc-dk); overflow: hidden;
+        }
+        #progress-bar { width: 0%; height: 100%; background: var(--acc-dk); border-radius: 20px; }
+
+        #crank-area { width: 100px; height: 100px; margin-top: 30px; position: relative; }
+        #handle { width: 100%; height: 100%; transform-origin: center; pointer-events: none; }
+        .handle-visual { 
+            position: absolute; top: 50%; left: 50%; width: 55px; height: 12px; 
+            background: var(--hdr); transform: translateY(-50%); border-radius: 20px;
+            border: 2px solid var(--acc-dk);
+        }
+        .knob-visual { 
+            position: absolute; right: -15px; top: -18px; width: 42px; height: 42px; 
+            background: white; border-radius: 50%; border: 3px solid var(--acc-dk); 
+            box-shadow: 4px 4px 0px var(--acc);
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+
+        #creator-panel {
+            display: none; position: fixed; z-index: 1000; background: white; padding: 25px;
+            border: 3px solid var(--acc-dk); border-radius: 25px; width: 280px; box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 5px; color: var(--acc-dk); }
+        button { 
+            width: 100%; background: var(--acc-dk); color: white; border: none; 
+            padding: 12px; cursor: pointer; font-weight: bold; border-radius: 15px;
+            box-shadow: 0 4px 0 #7fb68c;
+        }
+        button:active { transform: translateY(2px); box-shadow: 0 2px 0 #7fb68c; }
+    </style>
+</head>
+<body>
+
+    <div id="player-container">
+        <div class="whiskers w-left"></div>
+        <div class="whiskers w-right"></div>
+
+        <div class="window-top">
+            <div class="bow-icon"></div>
+            <div class="window-title">sunny_kitty.sys 🌿</div>
+            <div id="secret-trigger" class="window-dots">•••</div>
+        </div>
+        
+        <div id="photo-frame">
+            <div class="sparkle-wrap">✨</div>
+            <div id="image-display"></div>
+        </div>
+        
+        <div id="waveform"><div id="progress-bar"></div></div>
+
+        <div id="crank-area">
+            <div id="handle">
+                <div class="handle-visual"><div class="knob-visual">🌸</div></div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 25px; font-size: 10px; font-weight: bold; color: var(--acc-dk);">
+            <input type="checkbox" id="auto-drive" style="accent-color: var(--acc-dk);"> <span>AUTO-SUNNY MODE</span>
+        </div>
+    </div>
+
+    <div id="creator-panel">
+        <div class="input-group">
+            <label>🎀 SELECT AUDIO</label>
+            <input type="file" id="audio-input" accept="audio/*" style="width: 100%;">
+        </div>
+        <div class="input-group">
+            <label>🎀 SELECT PHOTOS</label>
+            <input type="file" id="image-input" accept="image/*" multiple style="width: 100%;">
+        </div>
+        <button onclick="document.getElementById('creator-panel').style.display='none'">SAVE & PLAY 🌿</button>
+    </div>
+
+    <script>
+        const audio = new Audio();
+        let images = [], rotation = 0, isDragging = false, lastAngle = 0;
+        const imgDisplay = document.getElementById('image-display');
+        const progressBar = document.getElementById('progress-bar');
+        const handle = document.getElementById('handle');
+        const autoDrive = document.getElementById('auto-drive');
+
+        let taps = 0;
+        document.getElementById('secret-trigger').onclick = () => {
+            if (++taps === 4) {
+                if(prompt("Passcode:") === "200908") document.getElementById('creator-panel').style.display="block";
+                taps = 0;
+            }
+        };
+
+        function sync() {
+            if (!audio.src || isNaN(audio.duration)) return;
+            const now = audio.currentTime;
+            progressBar.style.width = (now / audio.duration * 100) + "%";
+            if (images.length > 0) {
+                const idx = Math.floor((now / audio.duration) * images.length);
+                const safeIdx = Math.max(0, Math.min(images.length - 1, idx));
+                imgDisplay.style.backgroundImage = `url(${images[safeIdx]})`;
+            }
+        }
+
+        const getAngle = (x, y) => {
+            const rect = document.getElementById('crank-area').getBoundingClientRect();
+            return Math.atan2(y - (rect.top + rect.height/2), x - (rect.left + rect.width/2));
+        };
+
+        const handleCrank = (delta) => {
+            if (!audio.src) return;
+            const sensitivity = 3.2; 
+            if (delta > 0) {
+                if (audio.paused) audio.play();
+                audio.currentTime = Math.min(audio.duration, audio.currentTime + (delta * sensitivity));
+            } else {
+                audio.pause();
+                audio.currentTime = Math.max(0, audio.currentTime + (delta * sensitivity));
+            }
+            sync();
+        };
+
+        document.getElementById('audio-input').onchange = (e) => {
+            if (e.target.files[0]) audio.src = URL.createObjectURL(e.target.files[0]);
+        };
+        document.getElementById('image-input').onchange = (e) => {
+            images = Array.from(e.target.files).map(f => URL.createObjectURL(f));
+            sync();
+        };
+
+        const start = (e) => { 
+            isDragging = true; 
+            autoDrive.checked = false;
+            const p = e.touches ? e.touches[0] : e; 
+            lastAngle = getAngle(p.clientX, p.clientY); 
+        };
+
+        const move = (e) => {
+            if (!isDragging) return;
+            const p = e.touches ? e.touches[0] : e;
+            const angle = getAngle(p.clientX, p.clientY);
+            let delta = angle - lastAngle;
+            if (delta > Math.PI) delta -= Math.PI * 2;
+            if (delta < -Math.PI) delta += Math.PI * 2;
+            rotation += delta;
+            handle.style.transform = `rotate(${rotation}rad)`;
+            handleCrank(delta);
+            lastAngle = angle;
+        };
+
+        window.addEventListener('mousedown', start);
+        window.addEventListener('mousemove', move);
+        window.addEventListener('mouseup', () => { isDragging = false; if(!autoDrive.checked) audio.pause(); });
+        window.addEventListener('touchstart', start, {passive: false});
+        window.addEventListener('touchmove', (e) => { move(e); e.preventDefault(); }, {passive: false});
+        window.addEventListener('touchend', () => isDragging = false);
+
+        function heartbeat() {
+            if (autoDrive.checked && !isDragging && audio.src) {
+                if (audio.paused) audio.play();
+                rotation += 0.05;
+                handle.style.transform = `rotate(${rotation}rad)`;
+                sync();
+            } else if (!audio.paused) {
+                sync();
+            }
+            requestAnimationFrame(heartbeat);
+        }
+        heartbeat();
+    </script>
+</body>
+</html>
+n
